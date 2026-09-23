@@ -1,395 +1,159 @@
-<!DOCTYPE html>
-<html lang="es">
-
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mario Fernández — Product & Software Engineer</title>
-  <meta name="description" content="Software Engineer specializing in scalable products. Mario Fernández.">
-
-  <!-- Preconnect and Fonts -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Mario Fernandez, junior software developer and IT support technician from Valencia.">
+  <meta name="theme-color" content="#101110">
+  <meta property="og:title" content="Mario Fernandez / Developer & IT">
+  <meta property="og:description" content="Junior developer working across web, desktop and systems.">
+  <meta property="og:type" content="website">
+  <title>Mario Fernandez / Developer & IT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap"
-    rel="stylesheet">
-
-  <!-- CSS Architecture -->
-  <link rel="stylesheet" href="./css/variables.css">
-  <link rel="stylesheet" href="./css/reset.css">
-  <link rel="stylesheet" href="./css/layout.css">
-  <link rel="stylesheet" href="./css/components.css">
-  <link rel="stylesheet" href="./css/utilities.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script type="module" src="laptop3d.js"></script>
 </head>
-
 <body>
-
-  <!-- Background Effects -->
-  <div class="bg-glow-top"></div>
-  <div class="bg-grid-mesh"></div>
-
-  <!-- Navigation -->
-  <nav class="navbar">
-    <div class="container navbar-inner">
-      <a href="#" class="text-sm font-semibold tracking-tight text-primary">
-        Mario Fernández
-      </a>
-      <div class="hidden md:flex items-center gap-6">
-        <a href="#proyectos" class="text-sm text-secondary hover:text-primary transition-colors">Proyectos</a>
-        <a href="#metodologia" class="text-sm text-secondary hover:text-primary transition-colors">Metodología</a>
-        <a href="#experiencia" class="text-sm text-secondary hover:text-primary transition-colors">Trayectoria</a>
-      </div>
-      <div class="flex items-center gap-4">
-        <a href="mailto:mariotorrent2005@gmail.com" class="btn-secondary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-          Contacto
-        </a>
-      </div>
-    </div>
-  </nav>
-
-  <main>
-    <!-- 1. HERO (La Promesa) -->
-    <section class="section flex flex-col items-center justify-center text-center reveal-up delay-100"
-      style="min-height: 90vh;">
-      <div class="container container-sm">
-        <div class="status-badge">
-          <span class="status-dot"></span>
-          <span class="status-text">Disponible para nuevos proyectos</span>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Mario Fernandez, home">MARIO <span>FERNANDEZ</span></a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#work" data-section-link="work" data-i18n="nav.work"><span>01</span> Work</a>
+        <a href="#about" data-section-link="about" data-i18n="nav.about"><span>02</span> About</a>
+        <a href="https://marioovlc.github.io/portfolio/assets/CV_Mario_Fernandez.pdf" target="_blank" rel="noreferrer" data-i18n="nav.cv">CV</a>
+        <a href="#contact" data-section-link="contact" data-i18n="nav.contact"><span>03</span> Contact</a>
+      </nav>
+      <div class="availability"><span class="status-dot" aria-hidden="true"></span><span data-i18n="availability">Available for work</span></div>
+      <div class="site-controls">
+        <div class="language-switch" aria-label="Language">
+          <button type="button" data-language="es" aria-label="Cambiar a español">ES</button>
+          <span>/</span>
+          <button type="button" data-language="en" aria-label="Switch to English">EN</button>
         </div>
-
-        <h1 class="sr-only">Mario Fernández - Desarrollador de Software Junior</h1>
-        <h2 class="text-5xl md:text-7xl font-semibold mb-6">
-          Resolviendo problemas complejos combinando <span class="text-gradient">desarrollo y sistemas.</span>
-        </h2>
-
-        <p class="text-lg md:text-xl text-secondary mb-12 max-w-xl mx-auto">
-          Desarrollador Junior y Soporte IT. Especializado en conectar aplicaciones multiplataforma modernas con
-          infraestructuras sólidas.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#proyectos" class="btn-primary">
-            Explorar Proyectos
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 5v14M19 12l-7 7-7-7" />
-            </svg>
-          </a>
-          <a href="https://github.com/marioovlc" target="_blank" rel="noreferrer" class="btn-secondary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-              <path d="M9 18c-4.51 2-5-2-7-2" />
-            </svg>
-            Ver GitHub
-          </a>
-        </div>
+        <button class="theme-switch" type="button" data-theme-toggle aria-label="Switch to light mode"><span aria-hidden="true">◐</span><b data-theme-label>DARK</b></button>
       </div>
-    </section>
+    </header>
 
-    <!-- 2. CASOS DE ESTUDIO (Product Feature Style) -->
-    <section id="proyectos" class="section">
-      <div class="container">
-
-        <!-- CASE STUDY: AEDUS WEB -->
-        <article class="mb-32 reveal-up">
-          <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div>
-              <div class="text-xs font-mono text-tertiary uppercase mb-4 tracking-wide">Caso de Estudio 01</div>
-              <h2 class="text-4xl font-semibold mb-4">AedusWeb. Una plataforma unificada.</h2>
-              <p class="text-lg text-secondary mb-6 leading-relaxed">
-                El ecosistema corporativo demandaba una solución multiplataforma real. Desarrollé AedusWeb utilizando
-                <strong>Flutter</strong> para garantizar portabilidad absoluta sin sacrificar rendimiento nativo.
-              </p>
-              <ul class="flex flex-col gap-3 mb-8">
-                <li class="flex items-center gap-3 text-secondary text-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  Procesamiento NLP con LLaMA 3.3 (Groq API).
-                </li>
-                <li class="flex items-center gap-3 text-secondary text-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  Base de datos relacional altamente optimizada (PostgreSQL).
-                </li>
-                <li class="flex items-center gap-3 text-secondary text-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  Sincronización en tiempo real.
-                </li>
-              </ul>
-              <div class="flex items-center gap-4 mt-6">
-                <a href="https://aedus-web.vercel.app/" target="_blank" rel="noreferrer" class="btn-primary btn-sm">
-                  Live Demo
-                </a>
-                <a href="https://github.com/marioovlc/AedusWeb" target="_blank" rel="noreferrer"
-                  class="text-sm font-semibold text-primary hover:text-white flex items-center gap-2 transition-colors">
-                  Repositorio
-                </a>
-              </div>
+    <main id="main-content">
+      <section class="intro" id="top" aria-labelledby="intro-title">
+        <div class="intro-kicker mono" data-i18n="intro.kicker">VALENCIA, ES <span>/</span> 2026</div>
+        <div class="intro-copy">
+          <p class="eyebrow" data-i18n="intro.eyebrow">Web developer · IT · systems</p>
+          <h1 id="intro-title" data-i18n="intro.title">I make things,<br><em>then make them work.</em></h1>
+          <p class="intro-note" data-i18n="intro.note">Junior developer working across web, desktop and the systems underneath. I like understanding the whole shape of a product.</p>
+          <div class="intro-actions"><a class="text-link" href="#work" data-i18n="intro.work">View work <span aria-hidden="true">↓</span></a><a class="text-link" href="https://github.com/marioovlc" target="_blank" rel="noreferrer" data-i18n="intro.github">GitHub <span aria-hidden="true">↗</span></a><a class="text-link" href="https://marioovlc.github.io/portfolio/assets/CV_Mario_Fernandez.pdf" target="_blank" rel="noreferrer" data-i18n="intro.cv">CV <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <canvas class="laptop-canvas" data-laptop-canvas aria-hidden="true"></canvas><!--
             </div>
-
-            <div class="presentation-wrap">
-              <div class="code-window">
-                <div class="code-header">
-                  <span class="dot r"></span>
-                  <span class="dot y"></span>
-                  <span class="dot g"></span>
-                  <span class="title">main.dart</span>
-                </div>
-                <pre class="code-body"><code><span class="text-tertiary">// AedusWeb Entry</span>
-<span style="color: #38bdf8;">void</span> main() {
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (_) => LlamaService()
-        ),
-      ],
-      child: <span style="color: #c9d1d9;">AedusApp()</span>,
-    )
-  );
-}</code></pre>
-              </div>
+              <span class="laptop-hinge"></span><div class="laptop-base"><div class="keyboard"><div class="key-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="key-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="key-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="key-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="trackpad"></div><span class="front-lip"></span></div>
             </div>
           </div>
+      -->
+      </section>
+
+      <section class="work section-rule" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <p class="section-index mono" data-i18n="work.index">01 / SELECTED WORK</p>
+          <h2 id="work-title" data-i18n="work.title">Things I have<br><em>actually built.</em></h2>
+          <p class="section-aside" data-i18n="work.aside">A small selection of software projects, with the decisions left visible.</p>
+        </div>
+
+        <article class="project" id="aedusweb">
+          <div class="project-index mono">01</div>
+          <div class="project-main">
+            <div class="project-heading">
+              <p class="project-type mono" data-i18n="web.type">WEB PLATFORM <span class="project-status">/ BUILT</span></p>
+              <h3>AedusWeb<span class="accent">.</span></h3>
+              <p class="project-summary" data-i18n="web.summary">A unified multiplatform platform built with Flutter, with an AI layer and a relational database behind it.</p>
+            </div>
+            <div class="project-links">
+              <a class="text-link" href="https://aedus-web.vercel.app/" target="_blank" rel="noreferrer" data-i18n="link.demo">Live demo <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="https://github.com/marioovlc/AedusWeb" target="_blank" rel="noreferrer" data-i18n="link.repository">Repository <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="project-evidence" aria-label="AedusWeb build evidence">
+            <p class="mono evidence-label" data-i18n="web.evidence">BUILD NOTES / AEDUSWEB</p>
+            <dl><div><dt>APP</dt><dd>Flutter / Dart</dd></div><div><dt>AI</dt><dd>Groq API / LLaMA 3.3</dd></div><div><dt>DATA</dt><dd>PostgreSQL</dd></div><div><dt>API</dt><dd>Public API folder</dd></div><div><dt>DEPLOY</dt><dd>Vercel</dd></div></dl>
+          </div>
+          <details class="case-study" open>
+            <summary><span data-i18n="case.read">Read the build notes</span><span class="summary-plus" aria-hidden="true">+</span></summary>
+            <div class="case-grid">
+              <div><p class="mono case-label" data-i18n="web.problem.label">THE PROBLEM</p><p data-i18n="web.problem.text">Team workflows often split incidents, chat and automation across separate tools.</p></div>
+              <div><p class="mono case-label" data-i18n="case.scope.label">MY PART</p><p data-i18n="web.scope.text">I built the public Flutter application and connected the API, Groq/LLaMA classification and PostgreSQL data layer.</p></div>
+              <div><p class="mono case-label" data-i18n="case.architecture.label">ARCHITECTURE</p><p data-i18n="web.architecture.text">Flutter UI → API → PostgreSQL, with Groq/LLaMA used for incident classification and Vercel for deployment.</p></div>
+              <div><p class="mono case-label" data-i18n="case.decisions.label">DECISIONS</p><p data-i18n="web.decisions.text">Keep one codebase for web, Android, iOS, Windows, Linux and macOS while using relational storage.</p></div>
+              <div><p class="mono case-label" data-i18n="case.state.label">CURRENT STATE</p><p data-i18n="web.state.text">A live web demo and public repository are available. I do not claim production scale or measured performance here.</p></div>
+            </div>
+          </details>
         </article>
 
-        <!-- CASE STUDY: AEDUS APP -->
-        <article class="reveal-up">
-          <div class="grid md:grid-cols-2 gap-12 items-center">
-            <div class="order-2 md:order-1 presentation-wrap">
-              <div class="code-window">
-                <div class="code-header">
-                  <span class="dot r"></span>
-                  <span class="dot y"></span>
-                  <span class="dot g"></span>
-                  <span class="title">DatabasePool.java</span>
-                </div>
-                <pre class="code-body"><code><span class="text-tertiary">// HikariCP Config</span>
-<span style="color: #38bdf8;">public</span> <span style="color: #38bdf8;">class</span> DatabasePool {
-    <span style="color: #38bdf8;">private static</span> HikariDataSource <span style="color: #c9d1d9;">ds</span>;
-
-    <span style="color: #38bdf8;">static</span> {
-        HikariConfig config = <span style="color: #38bdf8;">new</span> HikariConfig();
-        config.setJdbcUrl(<span style="color: #a5d6ff;">"jdbc:postgresql://..."</span>);
-        config.setMaximumPoolSize(<span style="color: #79c0ff;">20</span>);
-        ds = <span style="color: #38bdf8;">new</span> HikariDataSource(config);
-    }
-}</code></pre>
-              </div>
+        <article class="project" id="aedusapp">
+          <div class="project-index mono">02</div>
+          <div class="project-main">
+            <div class="project-heading">
+              <p class="project-type mono" data-i18n="app.type">DESKTOP CLIENT <span class="project-status">/ BUILT</span></p>
+              <h3>AedusApp<span class="accent">.</span></h3>
+              <p class="project-summary" data-i18n="app.summary">A native Java 21 back-office client for working with large amounts of data without a sluggish interface.</p>
             </div>
-
-            <div class="order-1 md:order-2">
-              <div class="text-xs font-mono text-tertiary uppercase mb-4 tracking-wide">Caso de Estudio 02</div>
-              <h2 class="text-4xl font-semibold mb-4">AedusApp. Potencia nativa.</h2>
-              <p class="text-lg text-secondary mb-6 leading-relaxed">
-                Para el back-office empresarial, el navegador no era suficiente. Construí un cliente nativo en
-                <strong>Java 21 y JavaFX</strong> (tema AtlantaFX) diseñado para manejar grandes volúmenes de datos con
-                cero latencia de interfaz.
-              </p>
-              <ul class="flex flex-col gap-3 mb-8">
-                <li class="flex items-center gap-3 text-secondary text-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  Multithreading avanzado para UI no bloqueante.
-                </li>
-                <li class="flex items-center gap-3 text-secondary text-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  Pooling de conexiones extremas con HikariCP.
-                </li>
-                <li class="flex items-center gap-3 text-secondary text-sm">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  Atajos de teclado y experiencia Power User.
-                </li>
-              </ul>
-              <a href="https://github.com/marioovlc/AedusApp" target="_blank" rel="noreferrer"
-                class="text-sm font-semibold text-primary hover:text-white flex items-center gap-2 transition-colors mt-2">
-                Repositorio
-              </a>
+            <div class="project-links">
+              <a class="text-link" href="https://github.com/marioovlc/AedusApp" target="_blank" rel="noreferrer" data-i18n="link.repository">Repository <span aria-hidden="true">↗</span></a>
             </div>
           </div>
+          <div class="project-evidence" aria-label="AedusApp build evidence">
+            <p class="mono evidence-label" data-i18n="app.evidence">BUILD NOTES / AEDUSAPP</p>
+            <dl><div><dt>RUNTIME</dt><dd>Java 21</dd></div><div><dt>UI</dt><dd>JavaFX / AtlantaFX</dd></div><div><dt>DATA</dt><dd>HikariCP</dd></div><div><dt>THREADS</dt><dd>Non-blocking UI</dd></div><div><dt>INPUT</dt><dd>Keyboard shortcuts</dd></div></dl>
+          </div>
+          <details class="case-study" open>
+            <summary><span data-i18n="case.read">Read the build notes</span><span class="summary-plus" aria-hidden="true">+</span></summary>
+            <div class="case-grid">
+              <div><p class="mono case-label" data-i18n="app.problem.label">THE PROBLEM</p><p data-i18n="app.problem.text">A browser was not the right fit for a data-heavy back-office workflow that needed a responsive power-user experience.</p></div>
+              <div><p class="mono case-label" data-i18n="case.scope.label">MY PART</p><p data-i18n="app.scope.text">I built the JavaFX client and the PostgreSQL integration shown in the public repository.</p></div>
+              <div><p class="mono case-label" data-i18n="case.architecture.label">ARCHITECTURE</p><p data-i18n="app.architecture.text">JavaFX UI → HikariCP connection pool → PostgreSQL, packaged and run through Maven.</p></div>
+              <div><p class="mono case-label" data-i18n="case.decisions.label">DECISIONS</p><p data-i18n="app.decisions.text">Use multithreading to keep the UI responsive, and treat keyboard shortcuts as a first-class interaction.</p></div>
+              <div><p class="mono case-label" data-i18n="case.state.label">CURRENT STATE</p><p data-i18n="app.state.text">The public repository includes Maven run and package instructions. There is no live demo for this desktop project.</p></div>
+            </div>
+          </details>
         </article>
+      </section>
 
-      </div>
-    </section>
-
-    <!-- 3. METODOLOGÍA (Bento refino) -->
-    <section id="metodologia" class="section">
-      <div class="container">
-        <div class="text-center mb-16 reveal-up">
-          <h2 class="text-3xl font-semibold mb-4">Diseñado para el largo plazo.</h2>
-          <p class="text-secondary max-w-xl mx-auto">No sigo tendencias efímeras. Me apoyo en principios de ingeniería
-            que garantizan que el producto funcione hoy y evolucione mañana.</p>
+      <section class="about section-rule" id="about" aria-labelledby="about-title">
+        <div class="section-heading">
+          <p class="section-index mono" data-i18n="about.index">02 / THE PERSON BEHIND THE CODE</p>
+          <h2 id="about-title" data-i18n="about.title">Not just the<br><em>interface.</em></h2>
         </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="surface reveal-up delay-100">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg mb-6"
-              style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.05);">
-              <svg class="text-primary" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold mb-2">Desarrollo Multiplataforma</h3>
-            <p class="text-sm text-secondary leading-relaxed">Aplicaciones Web, Desktop y Mobile (Java, Python, Kotlin,
-              Flutter). Diseñando arquitecturas limpias y bases de código reutilizables.</p>
-          </div>
-
-          <div class="surface reveal-up delay-200">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg mb-6"
-              style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.05);">
-              <svg class="text-primary" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                <path d="M2 12h20" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold mb-2">Sistemas e Infraestructura</h3>
-            <p class="text-sm text-secondary leading-relaxed">Administración Linux/Windows, redes Cisco, Docker,
-              PowerShell y soporte técnico. No solo escribo código; entiendo dónde y cómo se ejecuta.</p>
-          </div>
-
-          <div class="surface reveal-up delay-300">
-            <div class="inline-flex items-center justify-center w-12 h-12 rounded-lg mb-6"
-              style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.05);">
-              <svg class="text-primary" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-                <line x1="8" y1="21" x2="16" y2="21" />
-                <line x1="12" y1="17" x2="12" y2="21" />
-              </svg>
-            </div>
-            <h3 class="text-lg font-semibold mb-2">Bases de Datos & IA</h3>
-            <p class="text-sm text-secondary leading-relaxed">Persistencia robusta (PostgreSQL, MySQL) e integración de
-              APIs de Inteligencia Artificial (Groq / LLaMA) para crear valor de negocio.</p>
-          </div>
+        <div class="about-content">
+          <div class="about-lede"><p data-i18n="about.lede">I'm Mario, a junior developer from Valencia. I came into development through systems and support, so I tend to look at both the product and the place where it has to run.</p><p data-i18n="about.note">I like making useful things, understanding how they work, and improving the parts that get in the way.</p></div>
+          <div class="timeline"><div><span class="mono">2024 — 2026</span><p><strong data-i18n="timeline.dam">Higher Technician in Multiplatform Application Development</strong><br>IES Faustí Barberà</p></div><div><span class="mono">2021 — 2023</span><p><strong data-i18n="timeline.smr">Technician in Microcomputer Systems and Networks</strong><br>IES Serra Perenxisa</p></div><div><span class="mono">2026</span><p><strong data-i18n="timeline.dev">Multiplatform developer · Internship</strong><br>Electric Automation Network</p></div><div><span class="mono">2023</span><p><strong data-i18n="timeline.it">IT technician · Internship</strong><br>IES Veles e Vents</p></div></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. EXPERIENCIA (Tabla Minimalista) -->
-    <section id="experiencia" class="section">
-      <div class="container container-sm reveal-up">
-        <h2 class="text-2xl font-semibold mb-8">Trayectoria</h2>
-
-        <div class="overflow-x-auto w-full">
-          <table class="minimal-table">
-            <tbody>
-              <tr>
-                <td class="w-1/4">Mar - Jun 2026</td>
-                <td class="w-1/3 font-medium text-primary">Electric Automation Network</td>
-                <td><strong>Desarrollador Multiplataforma (Prácticas).</strong> Mantenimiento web corporativo, email
-                  marketing, digitalización B2B.</td>
-              </tr>
-              <tr>
-                <td>Feb - Jun 2023</td>
-                <td class="font-medium text-primary">IES Veles e Vents</td>
-                <td><strong>Técnico Informático (Prácticas).</strong> Resolución de incidencias, gestión de
-                  hardware/software y sistemas corporativos.</td>
-              </tr>
-              <tr>
-                <td>2024 - 2026</td>
-                <td class="font-medium text-primary">IES Faustí Barberà</td>
-                <td><strong>GS Desarrollo Multiplataforma (DAM).</strong> POO, Android/Kotlin, BD relacionales y
-                  despliegues.</td>
-              </tr>
-              <tr>
-                <td>2021 - 2023</td>
-                <td class="font-medium text-primary">IES Serra Perenxisa</td>
-                <td><strong>GM Sistemas Microinformáticos (SMR).</strong> Administración de sistemas, configuración de
-                  redes y soporte IT.</td>
-              </tr>
-            </tbody>
-          </table>
+      <section class="stack section-rule" aria-labelledby="stack-title">
+        <div class="section-heading"><p class="section-index mono" data-i18n="stack.index">03 / WORKING MATERIALS</p><h2 id="stack-title" data-i18n="stack.title">The tools<br><em>in context.</em></h2></div>
+        <div class="stack-list">
+          <div class="stack-row"><span class="mono" data-i18n="stack.web">WEB / APP</span><p>Flutter · Dart · HTML · CSS · Kotlin</p></div>
+          <div class="stack-row"><span class="mono" data-i18n="stack.backend">BACKEND</span><p>Java · Python</p></div>
+          <div class="stack-row"><span class="mono" data-i18n="stack.data">DATA</span><p>PostgreSQL · MySQL</p></div>
+          <div class="stack-row"><span class="mono" data-i18n="stack.systems">SYSTEMS</span><p>Linux · Windows · Cisco · Docker</p></div>
+          <div class="stack-row"><span class="mono" data-i18n="stack.tools">TOOLS</span><p>Git · Bash · PowerShell · IntelliJ IDEA · VS Code · Android Studio</p></div>
         </div>
+      </section>
 
-        <h2 class="text-2xl font-semibold mb-8 mt-16">Stack Tecnológico</h2>
-        <div class="overflow-x-auto w-full">
-          <table class="minimal-table">
-            <tbody>
-              <tr>
-                <td class="w-1/4 font-medium text-primary">Lenguajes</td>
-                <td>Java, Python, Kotlin, Flutter/Dart, HTML, CSS, Bash, PowerShell</td>
-              </tr>
-              <tr>
-                <td class="font-medium text-primary">Bases de Datos</td>
-                <td>MySQL, PostgreSQL</td>
-              </tr>
-              <tr>
-                <td class="font-medium text-primary">Infra & DevOps</td>
-                <td>Git, Docker, Cisco (Linux/Windows), IntelliJ IDEA, VS Code, Android Studio</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+      <section class="currently section-rule" aria-labelledby="currently-title">
+        <div class="section-heading"><p class="section-index mono" data-i18n="now.index">04 / NOW</p><h2 id="currently-title" data-i18n="now.title">A work in<br><em>progress.</em></h2></div>
+        <div class="now-grid"><div><span class="mono" data-i18n="now.building">BUILDING</span><strong>AedusWeb</strong><p data-i18n="now.building.text">Exploring a multiplatform product with AI-assisted processing.</p></div><div><span class="mono" data-i18n="now.looking">LOOKING FOR</span><strong data-i18n="now.looking.title">Junior development<br>/ IT opportunities</strong><p data-i18n="now.looking.text">Open to roles where software and systems meet.</p></div><div><span class="mono" data-i18n="now.based">BASED IN</span><strong>Valencia, Spain</strong><p class="status-line"><i></i> <span data-i18n="availability">Available for work</span></p></div></div>
+      </section>
 
-        <div class="mt-8">
-          <a href="./assets/CV_Mario_Fernandez.pdf" download class="btn-secondary">
-            Descargar CV Completo
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
+      <section class="contact section-rule" id="contact" aria-labelledby="contact-title">
+        <div class="contact-copy"><p class="section-index mono" data-i18n="contact.index">05 / CONTACT</p><h2 id="contact-title" data-i18n="contact.title">Have something<br><em>worth building?</em></h2><p data-i18n="contact.note">Send me a message. I am always interested in hearing what needs to be made clearer, faster or more useful.</p></div>
+        <div class="contact-links"><a class="contact-email" href="mailto:mariotorrent2005@gmail.com">mariotorrent2005@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-secondary"><a href="https://github.com/marioovlc" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a><a href="https://linkedin.com/in/marioovlc" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://marioovlc.github.io/portfolio/assets/CV_Mario_Fernandez.pdf" target="_blank" rel="noreferrer">CV <span aria-hidden="true">↗</span></a></div></div>
+      </section>
+    </main>
 
-  <!-- 5. FOOTER (CTA Final) -->
-  <footer class="section border-t border-border mt-32 relative overflow-hidden">
-    <div class="absolute inset-0 bg-glow-top opacity-50"
-      style="top: auto; bottom: 0; transform: translateX(-50%) rotate(180deg);"></div>
-
-    <div class="container text-center relative z-10 reveal-up">
-      <h2 class="text-4xl md:text-5xl font-semibold mb-6 tracking-tight">
-        Llevemos tu producto al <span class="text-gradient">siguiente nivel.</span>
-      </h2>
-      <p class="text-secondary mb-12 max-w-lg mx-auto">
-        Si valoras la calidad del código tanto como la experiencia del usuario, quiero hablar contigo.
-      </p>
-
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="mailto:mariotorrent2005@gmail.com" class="btn-primary"
-          style="height: 56px; padding: 0 32px; font-size: 16px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-          Iniciar Conversación
-        </a>
-        <a href="https://linkedin.com/in/marioovlc" target="_blank" rel="noreferrer" class="btn-secondary"
-          style="height: 56px; padding: 0 32px; font-size: 16px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-            <rect width="4" height="12" x="2" y="9" />
-            <circle cx="4" cy="4" r="2" />
-          </svg>
-          LinkedIn
-        </a>
-      </div>
-
-      <div class="mt-32 text-xs text-tertiary">
-        © 2026 Mario (marioovlc). Renderizado sin frameworks. Máxima eficiencia.
-      </div>
-    </div>
-  </footer>
-
-  <script src="./js/main.js"></script>
+    <footer class="site-footer"><span class="wordmark">MARIO <span>FERNANDEZ</span></span><span class="mono">© <span id="year">2026</span> / BUILT BY MARIO</span><a class="mono" href="#top" data-i18n="footer.top">BACK TO TOP ↑</a></footer>
+  </div>
 </body>
-
 </html>

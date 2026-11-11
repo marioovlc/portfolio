@@ -1,0 +1,123 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { t } from '../../i18n';
+import { site, url } from '../../data/site';
+
+export async function getStaticPaths() {
+  const partes = (await getCollection('partes')).sort((a, b) => b.data.apertura.valueOf() - a.data.apertura.valueOf());
+  return partes.map((parte, i) => ({
+    params: { slug: parte.id },
+    props: { parte, siguiente: partes[i + 1] ?? partes[0] },
+  }));
+}
+
+const { parte, siguiente } = Astro.props;
+const { Content } = await render(parte);
+const d = parte.data;
+const tr = t('es');
+const mes = (x: Date) => x.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+const fechas = d.en_produccion
+  ? `${mes(d.apertura)} – hoy · en producción desde el ${d.en_produccion.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}`
+  : `${mes(d.apertura)}${d.cierre ? ' – ' + mes(d.cierre) : ''}`;
+const [primera, ...demas] = d.capturas;
+---
+<Base title={`${d.titulo} · ${site.name}`} description={d.resumen.que_es} alt={{ es: `partes/${parte.id}/`, en: 'en/' }}>
+  <article>
+    <header class="wrap head">
+      <a class="back" href={url('#proyectos')}>{tr('caso.volver')}</a>
+      <p class="tipo">{d.tipo}</p>
+      <h1 class="cartel">{d.titulo}</h1>
+      <p class="lead">{d.resumen.que_es}</p>
+    </header>
+
+    <div class="facts-band">
+      <dl class="wrap facts">
+        <div><dt>{tr('caso.papel')}</dt><dd>{d.resumen.mi_papel}</dd></div>
+        <div><dt>{tr('caso.stack')}</dt><dd>{d.resumen.stack}</dd></div>
+        <div><dt>{tr('caso.resultado')}</dt><dd>{d.resumen.resultado}</dd></div>
+        <div><dt>{tr('caso.fechas')}</dt><dd>{fechas}</dd></div>
+        {d.enlaces.length > 0 && <div><dt>{tr('caso.enlaces')}</dt><dd class="links">{d.enlaces.map((e) => <a href={e.url}>{e.texto} ↗</a>)}</dd></div>}
+      </dl>
+    </div>
+
+    {primera && (
+      <figure class="wrap hero-shot">
+        <div class="shot"><img src={url(primera.src)} alt={primera.alt} width="1568" height="777" loading="eager" /></div>
+        {primera.pie && <figcaption>{primera.pie}</figcaption>}
+      </figure>
+    )}
+
+    <div class="wrap prose">
+      <Content />
+
+      {demas.length > 0 && (
+        <div class="gallery">
+          {demas.map((c) => (
+            <figure>
+              <div class="shot"><img src={url(c.src)} alt={c.alt} width="1568" height="777" loading="lazy" /></div>
+              {c.pie && <figcaption>{c.pie}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {d.material.length > 0 && (
+        <>
+          <h2>{tr('caso.tec')}</h2>
+          <ul class="tec">{d.material.map((m) => <li><strong>{m.pieza}</strong> {m.para}</li>)}</ul>
+        </>
+      )}
+    </div>
+
+    <a class="next" href={url(`partes/${siguiente.id}/`)}>
+      <span class="wrap">
+        <span>{tr('caso.siguiente')}</span>
+        <b class="cartel">{siguiente.data.titulo} →</b>
+      </span>
+    </a>
+  </article>
+</Base>
+
+<style>
+  .head { padding-block: 2rem 2.5rem; display: flex; flex-direction: column; gap: .7rem; }
+  .back { font-weight: 700; text-decoration: none; margin-bottom: 1rem; }
+  .tipo { font-size: .85rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: clamp(4rem, 11vw, 8.5rem); }
+  .lead { font-size: clamp(1.15rem, 1.8vw, 1.35rem); max-width: 46ch; }
+
+  .facts-band { background: var(--ink); color: #fff; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; padding-block: 2rem 2.25rem; }
+  .facts dt { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #9DB4F0; margin-bottom: .3rem; }
+  .facts dd { margin: 0; font-size: 1rem; }
+  .facts a { color: #fff; }
+  .links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+
+  .hero-shot { margin-block: 3rem; }
+
+  .prose { display: flex; flex-direction: column; gap: 1.1rem; }
+  .prose > :global(*) { max-width: 44rem; }
+  .prose :global(h2) { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.2rem, 4vw, 3rem); line-height: .9; margin-top: 2.2rem; padding-top: 1rem; border-top: 3px solid var(--ink); max-width: none; }
+  .prose :global(ul) { padding-left: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+  .prose :global(strong) { font-weight: 800; }
+  .prose :global(em) { color: var(--muted); }
+  .prose :global(code) { font-size: .9em; background: var(--soft); padding: .1em .35em; }
+  .prose :global(pre) { background: var(--soft); border: 3px solid var(--ink); padding: 1rem 1.25rem; overflow-x: auto; font-size: .9rem; line-height: 1.5; }
+  .prose :global(pre code) { background: none; padding: 0; }
+  .prose :global(table) { border-collapse: collapse; font-size: 1rem; display: block; overflow-x: auto; }
+  .prose :global(th) { text-align: left; font-weight: 800; padding: .5rem 1.25rem .5rem 0; border-bottom: 2.5px solid var(--ink); }
+  .prose :global(td) { padding: .5rem 1.25rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose > :global(.sch-wrap), .prose > :global(table), .gallery { max-width: none; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
+  .tec { list-style: none; padding: 0 !important; }
+  .tec li { padding-block: .5rem; border-bottom: 1px solid var(--line); }
+  .tec strong { margin-right: .4rem; }
+
+  .next { display: block; margin-top: 4rem; background: var(--accent); color: #fff; text-decoration: none; }
+  .next .wrap { display: flex; flex-direction: column; gap: .2rem; padding-block: 2.5rem; }
+  .next span span { font-weight: 700; }
+  .next b { font-size: clamp(2.6rem, 6vw, 4.5rem); }
+  .next:hover { background: var(--ink); color: #fff; }
+
+  @media (max-width: 720px) { .gallery { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+---
+<Base title="Página no encontrada · Mario Fernández" description="Esta página no existe.">
+  <section class="wrap" style="padding-block:4rem 5rem;display:flex;flex-direction:column;gap:1.25rem;align-items:flex-start">
+    <h1 class="cartel" style="font-size:clamp(4rem,12vw,9rem)">Error <span style="color:var(--accent)">404</span></h1>
+    <p style="font-size:1.25rem;max-width:40ch">Esta página no existe o ha cambiado de sitio. Todo lo importante está en la portada.</p>
+    <a class="btn main" href={url('')}>Ir a la portada</a>
+  </section>
+</Base>

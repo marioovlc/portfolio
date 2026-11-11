@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# No se publica
+e.jpg
+design/
+old/
+content/identidad.md
+content/github-profile-README.md

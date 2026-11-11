@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import Mosaico from '../components/Mosaico.astro';
+import Logo from '../components/Logo.astro';
+import { t, type Lang } from '../i18n';
+import { site, url } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+  /** Ruta de esta misma página en cada idioma */
+  alt?: { es: string; en: string };
+}
+
+const { lang = 'es', alt = { es: '', en: 'en/' } } = Astro.props;
+const tr = t(lang);
+const es = lang === 'es';
+const title = Astro.props.title ?? tr('meta.title');
+const description = Astro.props.description ?? tr('meta.desc');
+const home = es ? url('') : url('en/');
+const otro = es ? alt.en : alt.es;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="theme-color" content="#16307A">
+  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml">
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" hreflang="es" href={new URL(url(alt.es), Astro.site)}>
+  <link rel="alternate" hreflang="en" href={new URL(url(alt.en), Astro.site)}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={new URL(url('img/jobsgold-ofertas.jpg'), Astro.site)}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Schibsted+Grotesk:wght@400..800&display=swap">
+  <script is:inline>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">{tr('skip')}</a>
+  <Mosaico cols={40} class="franja" />
+  <header class="site-head">
+    <div class="wrap">
+      <a class="name" href={home} aria-label={site.name}><Logo marca={false} /></a>
+      <nav aria-label={es ? 'Principal' : 'Main'}>
+        <a href={`${home}#proyectos`}>{tr('nav.proyectos')}</a>
+        <a href={`${home}#experiencia`}>{tr('nav.experiencia')}</a>
+        <a href={`${home}#contacto`}>{tr('nav.contacto')}</a>
+        <a href={url(otro)} hreflang={es ? 'en' : 'es'} lang={es ? 'en' : 'es'}>{es ? 'EN' : 'ES'}</a>
+        <a class="cv" href={url(site.cv)}>CV ↓</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>© {new Date().getFullYear()} {site.name} · {tr('foot.rev')} {site.revision}</span>
+      <span><a href={site.github} rel="me">GitHub</a> · <a href={site.linkedin} rel="me">LinkedIn</a></span>
+    </div>
+  </footer>
+  <script>
+    const els = document.querySelectorAll('[data-reveal]');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => io.observe(el));
+    } else {
+      els.forEach((el) => el.classList.add('visto'));
+    }
+  </script>
+</body>
+</html>

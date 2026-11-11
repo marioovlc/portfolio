@@ -1,0 +1,328 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Mosaico from './Mosaico.astro';
+import Logo from './Logo.astro';
+import { t, type Lang } from '../i18n';
+import { site, url } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tr = t(lang);
+const es = lang === 'es';
+
+// La foto solo aparece cuando existe el archivo: nunca un hueco vacío.
+const foto = 'img/mario.jpg';
+const hayFoto = fs.existsSync(path.join(process.cwd(), 'public', foto));
+
+const partes = (await getCollection('partes')).sort((a, b) => b.data.apertura.valueOf() - a.data.apertura.valueOf());
+const href = (id: string) => url(`partes/${id}/`);
+const grandes = partes.filter((p) => p.data.capturas.length > 0);
+const pequenos = partes.filter((p) => p.data.capturas.length === 0);
+
+const estado: Record<string, { es: string; en: string }> = {
+  'en-servicio': { es: 'En producción', en: 'Live' },
+  resuelto: { es: 'Terminado', en: 'Finished' },
+  'en-curso': { es: 'En curso', en: 'In progress' },
+  archivado: { es: 'Prácticas', en: 'Internship' },
+};
+const portadaPequena: Record<string, { txt: string; bg: string }> = {
+  'electric-automation-network': { txt: 'EAN', bg: 'var(--accent)' },
+  'soporte-ies-veles-e-vents': { txt: es ? '+10/sem' : '10+/wk', bg: '#9DB4F0' },
+};
+
+const principios = es
+  ? [
+      ['Documento cada decisión', 'Antes de construir, apunto el contexto, lo que decido, lo que descarto y por qué. Así cualquiera puede entender el proyecto sin preguntarme.', '111', 'decisiones escritas en JobsGold'],
+      ['Seguridad y privacidad desde el principio', 'No lo dejo para el final: cada dato que guardo tiene un motivo, y lo delicado está protegido desde el primer día.', 'RGPD', 'panel con certificado por dispositivo'],
+      ['Pienso en quien lo usa', 'Vengo del otro lado de las incidencias. Construyo pensando en la persona que tiene que usarlo y en la que tiene que arreglarlo.', '+10', 'incidencias a la semana en soporte'],
+    ]
+  : [
+      ['I document every decision', 'Before building, I write down the context, what I decide, what I rule out and why. Anyone can understand the project without asking me.', '111', 'decisions written down in JobsGold'],
+      ['Security and privacy from day one', 'I don’t leave it for the end: every piece of data I store has a reason, and sensitive data is protected from the start.', 'GDPR', 'admin panel with per-device certificates'],
+      ['I think about who uses it', 'I come from the other side of support tickets. I build for the person who uses it and the one who has to fix it.', '10+', 'support tickets a week in IT support'],
+    ];
+
+const trayectoria = es
+  ? [
+      ['2026 → hoy', 'Desarrollador de software', 'Grupo Intertorrent, Torrent'],
+      ['2026', 'Prácticas de desarrollo (DAM)', 'Electric Automation Network, Valencia'],
+      ['2024–2026', 'Técnico Superior en DAM', 'IES Faustí Barberà'],
+      ['2023', 'Prácticas de técnico informático', 'IES Veles e Vents'],
+      ['2021–2023', 'Técnico en Sistemas Microinformáticos y Redes', 'IES Serra Perenxisa'],
+    ]
+  : [
+      ['2026 → now', 'Software developer', 'Grupo Intertorrent, Torrent'],
+      ['2026', 'Development internship', 'Electric Automation Network, Valencia'],
+      ['2024–2026', 'Higher Diploma in Multiplatform App Development', 'IES Faustí Barberà'],
+      ['2023', 'IT support internship', 'IES Veles e Vents'],
+      ['2021–2023', 'Diploma in IT Systems and Networks', 'IES Serra Perenxisa'],
+    ];
+const stack = ['TypeScript', 'Next.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Docker', 'AWS', 'Java', 'JavaFX', 'Flutter', 'Linux', 'Windows Server'];
+const piezasStack = (s: string) => s.split('·').map((x) => x.trim()).filter(Boolean);
+---
+<Base lang={lang} alt={{ es: '', en: 'en/' }}>
+  <!-- Portada con el mosaico grande -->
+  <section class="wrap hero" aria-labelledby="t-hero">
+    <div class="hero-text">
+      <h1 id="t-hero" class="cartel">Mario<br /><span>Fernández</span></h1>
+      <p class="intro">
+        {es ? 'Desarrollador full stack en Valencia. Antes arreglaba ordenadores; ahora hago software, de la base de datos al despliegue.'
+            : 'Full stack developer in Valencia, Spain. I used to fix computers; now I build software, from the database to deployment.'}
+      </p>
+      <p class="muted">{tr('hero.p2')}</p>
+      <div class="actions">
+        <a class="btn main" href={url(site.cv)}>{tr('cta.cv')}</a>
+        <a class="btn" href="#proyectos">{es ? 'Ver proyectos' : 'See projects'}</a>
+        <a class="btn" href="#contacto">{tr('cta.escribir')}</a>
+      </div>
+    </div>
+    <div class="hero-mosaico">
+      <Mosaico cols={8} rows={8} seed={7} label="M" forma={[
+        '........',
+        '.X....X.',
+        '.XX..XX.',
+        '.X.XX.X.',
+        '.X....X.',
+        '.X....X.',
+        '.X....X.',
+        '........',
+      ]} />
+      <p class="pista">{es ? 'Toca una pieza' : 'Tap a tile'}</p>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos" class="band" aria-labelledby="t-proy">
+    <div class="wrap">
+      <h2 id="t-proy" class="cartel" data-reveal>{tr('proy.h2')}</h2>
+
+      {grandes.map((p, i) => {
+        const [a, b] = p.data.capturas;
+        return (
+          <article class:list={['big', i % 2 === 1 && 'flip']} data-reveal>
+            <a class="shots" href={href(p.id)} tabindex="-1" aria-hidden="true">
+              <img class="s1" src={url(a.src)} alt="" width="1568" height="777" loading="lazy" />
+              {b && <img class="s2" src={url(b.src)} alt="" width="1568" height="777" loading="lazy" />}
+            </a>
+            <div class="big-text">
+              <span class="st">{es ? estado[p.data.estado].es : estado[p.data.estado].en} · {p.data.tipo}</span>
+              <h3 class="cartel"><a href={href(p.id)}>{p.data.titulo}</a></h3>
+              <p class="que">{p.data.resumen.que_es}</p>
+              <dl>
+                <div><dt>{es ? 'Qué hice' : 'What I did'}</dt><dd>{p.data.resumen.mi_papel}</dd></div>
+                <div><dt>{es ? 'Resultado' : 'Result'}</dt><dd>{p.data.resumen.resultado}</dd></div>
+              </dl>
+              <ul class="tags light">{piezasStack(p.data.resumen.stack).slice(0, 6).map((s) => <li>{s}</li>)}</ul>
+              <a class="ver" href={href(p.id)}>{es ? 'Ver el proyecto completo' : 'See the full project'} →</a>
+            </div>
+          </article>
+        );
+      })}
+
+      <ul class="small-cards">
+        {pequenos.map((p, i) => {
+          const c = portadaPequena[p.id] ?? { txt: p.data.titulo, bg: 'var(--accent)' };
+          return (
+            <li class="card" data-reveal style={`--d:${i * 0.1}s`}>
+              <div class="top" style={`background:${c.bg}`}><span class="cartel">{c.txt}</span></div>
+              <div class="body">
+                <span class="st">{es ? estado[p.data.estado].es : estado[p.data.estado].en}</span>
+                <h3><a href={href(p.id)}>{p.data.titulo}</a></h3>
+                <p>{p.data.resumen.mi_papel}</p>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cómo trabajo -->
+  <section class="wrap how" aria-labelledby="t-how">
+    <h2 id="t-how" class="cartel" data-reveal>{es ? 'Cómo trabajo' : 'How I work'}</h2>
+    <div class="principios">
+      {principios.map(([titulo, texto, dato, pie], i) => (
+        <article data-reveal style={`--d:${i * 0.1}s`}>
+          <p class="dato cartel">{dato}</p>
+          <p class="pie">{pie}</p>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="experiencia" class="about-band" aria-labelledby="t-sobre">
+    <div class="wrap about">
+      <div class="me" data-reveal>
+        {hayFoto
+          ? <img class="foto" src={url(foto)} alt={site.name} width="480" height="600" />
+          : <div class="sello"><Logo size={120} nombre={false} /></div>}
+      </div>
+      <div class="me-text">
+        <h2 id="t-sobre" class="cartel" data-reveal>{es ? 'Sobre mí' : 'About me'}</h2>
+        {es ? (
+          <div class="txt" data-reveal>
+            <p>Soy Mario, de Torrent (Valencia). Empecé en 2023 como técnico de soporte en un instituto: reparaba equipos, gestionaba cuentas y explicaba las soluciones a gente que no era técnica.</p>
+            <p>De ahí pasé a programar. Terminé el ciclo de DAM en 2026 y hoy trabajo como desarrollador en Grupo Intertorrent. Lo que más me gusta es entender un producto entero, de la base de datos al despliegue, y dejarlo todo documentado para quien venga detrás.</p>
+          </div>
+        ) : (
+          <div class="txt" data-reveal>
+            <p>I’m Mario, from Torrent (Valencia, Spain). I started in 2023 as an IT support technician at a school: fixing computers, managing accounts and explaining fixes to non-technical people.</p>
+            <p>From there I moved into programming. I finished my Multiplatform App Development diploma in 2026 and now work as a developer at Grupo Intertorrent. What I enjoy most is understanding a whole product, from the database to deployment, and documenting it for whoever comes next.</p>
+          </div>
+        )}
+        <ol class="timeline">
+          {trayectoria.map(([cuando, que, donde], i) => (
+            <li data-reveal style={`--d:${i * 0.06}s`}><b>{cuando}</b><div><strong>{que}</strong><p class="muted">{donde}</p></div></li>
+          ))}
+        </ol>
+        <h3 class="sub">{es ? 'Con qué trabajo' : 'What I work with'}</h3>
+        <ul class="tags" data-reveal>{stack.map((s) => <li>{s}</li>)}</ul>
+        <p class="muted small">{es ? 'Español (nativo), valenciano (intermedio) e inglés técnico.' : 'Spanish (native), Valencian (intermediate) and technical English.'}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="ct" aria-labelledby="t-ct">
+    <div class="wrap ct-in">
+      <div>
+        <h2 id="t-ct" class="cartel" data-reveal>{es ? '¿Hablamos?' : 'Let’s talk'}</h2>
+        <p>{es ? 'Un puesto en tu equipo o un proyecto concreto. Contesto siempre, también cuando la respuesta es que no.' : 'A role in your team or a specific project. I always reply, even when the answer is no.'}</p>
+      </div>
+      <div class="ct-side">
+        <p class="mail"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <button type="button" class="copy" data-copy={site.email} data-done={tr('contacto.copied')}>{tr('contacto.copy')}</button>
+        <p class="links"><a href={site.linkedin}>LinkedIn ↗</a><a href={site.github}>GitHub ↗</a><a href={url(site.cv)}>CV ↓</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      const original = b.textContent;
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? '');
+        b.textContent = b.dataset.done ?? 'OK';
+        setTimeout(() => { b.textContent = original; }, 1600);
+      } catch {
+        const a = b.parentElement?.querySelector('.mail a');
+        if (a) getSelection()?.selectAllChildren(a);
+      }
+    });
+  });
+</script>
+
+<style>
+  /* Portada */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; padding-block: 3rem 4rem; }
+  .hero-text { display: flex; flex-direction: column; gap: 1.1rem; }
+  .hero h1 { font-size: clamp(4.2rem, 9.5vw, 8.4rem); }
+  .hero h1 span { color: var(--accent); display: inline-block; }
+  .intro { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.45; max-width: 34ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .3rem; }
+  .hero-mosaico { border: 3px solid var(--ink); position: relative; }
+  .pista { position: absolute; right: 0; bottom: -2rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: sube .9s cubic-bezier(.2,.8,.2,1) both; }
+    .hero h1 span { animation: sube .9s .12s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-text > :not(h1) { animation: aparece .8s .3s cubic-bezier(.2,.8,.2,1) both; }
+    .hero-mosaico { animation: aparece 1s .2s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes sube { from { opacity: 0; transform: translateY(.4em); } }
+    @keyframes aparece { from { opacity: 0; transform: translateY(18px); } }
+  }
+
+  /* Proyectos */
+  .band { background: var(--ink); color: #fff; padding-block: 3.5rem 4rem; }
+  .band h2 { font-size: clamp(3rem, 6vw, 4.6rem); color: #fff; margin-bottom: 2.5rem; }
+  .big { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 3rem; align-items: center; margin-bottom: 4.5rem; }
+  .big.flip .shots { order: 2; }
+  .shots { position: relative; display: block; padding: 0 2.5rem 3rem 0; }
+  .shots img { border: 3px solid #fff; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .s2 { position: absolute; right: 0; bottom: 0; width: 55%; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+  .shots:hover .s1 { transform: translateY(-6px); }
+  .shots:hover .s2 { transform: translate(6px, 6px); }
+  .big-text { display: flex; flex-direction: column; gap: .8rem; }
+  .st { font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #9DB4F0; }
+  .big h3 { font-size: clamp(3rem, 5.5vw, 4.4rem); }
+  .big h3 a { color: #fff; text-decoration: none; }
+  .big h3 a:hover { color: #9DB4F0; }
+  .que { font-size: 1.12rem; max-width: 40ch; }
+  .big dl { display: flex; flex-direction: column; gap: .7rem; border-top: 2px solid rgba(255,255,255,.25); padding-top: .9rem; }
+  .big dt { font-weight: 800; font-size: .9rem; }
+  .big dd { margin: 0; color: #C9D5F5; font-size: .98rem; }
+  .tags.light li { border-color: #fff; color: #fff; }
+  .ver { color: #fff; font-weight: 800; text-decoration-thickness: 2px; margin-top: .3rem; }
+  .ver:hover { color: #9DB4F0; }
+
+  .small-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .card { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 9rem minmax(0, 1fr); position: relative; transition: transform .2s; }
+  .card:hover { transform: translateY(-4px); }
+  .card .top { display: grid; place-items: center; color: #fff; border-right: 3px solid var(--ink); }
+  .card .top[style*="9DB4F0"] { color: var(--ink); }
+  .card .top .cartel { font-size: 2rem; }
+  .card .body { padding: 1rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: .3rem; }
+  .card .st { color: var(--accent); }
+  .card h3 { font-size: 1.25rem; font-weight: 800; }
+  .card h3 a { color: var(--ink); text-decoration: none; }
+  .card h3 a::after { content: ""; position: absolute; inset: 0; }
+  .card:hover h3 a { color: var(--accent); }
+  .card p { font-size: .95rem; color: var(--muted); }
+
+  /* Cómo trabajo */
+  .how { padding-block: 4rem; }
+  .how h2 { font-size: clamp(3rem, 6vw, 4.6rem); margin-bottom: 2rem; }
+  .principios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; }
+  .principios article { border-top: 3px solid var(--ink); padding-top: 1.1rem; display: flex; flex-direction: column; gap: .5rem; }
+  .dato { font-size: clamp(3.4rem, 6vw, 5rem); color: var(--accent); }
+  .pie { font-size: .9rem; font-weight: 600; color: var(--muted); margin-top: -.4rem; }
+  .principios h3 { font-size: 1.3rem; font-weight: 800; margin-top: .5rem; }
+
+  /* Sobre mí */
+  .about-band { background: var(--soft); padding-block: 4rem; }
+  .about { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 4rem; align-items: start; }
+  .foto { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 35% 50%; border: 3px solid var(--ink); }
+  .sello { aspect-ratio: 4 / 5; background: var(--ink); display: grid; place-items: center; border: 3px solid var(--ink); }
+  .me-text { display: flex; flex-direction: column; gap: 1.1rem; }
+  .me-text h2 { font-size: clamp(3rem, 6vw, 4.6rem); }
+  .txt { display: flex; flex-direction: column; gap: .9rem; font-size: 1.12rem; max-width: 60ch; }
+  .timeline { list-style: none; padding: 0; margin-top: .8rem; }
+  .timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding-block: .8rem; border-top: 2.5px solid var(--ink); }
+  .timeline b { font-weight: 800; }
+  .sub { font-size: 1.15rem; font-weight: 800; margin-top: .8rem; }
+  .small { font-size: .92rem; }
+
+  /* Contacto */
+  .ct { background: var(--accent); color: #fff; padding-block: 3.5rem 4rem; }
+  .ct-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  .ct h2 { font-size: clamp(3.4rem, 8vw, 6.5rem); color: #fff; }
+  .ct p { max-width: 40ch; font-size: 1.1rem; margin-top: 1rem; }
+  .ct a { color: #fff; }
+  .ct-side { display: flex; flex-direction: column; gap: .9rem; align-items: flex-start; }
+  .mail { font-size: clamp(1.3rem, 2.4vw, 1.8rem); font-weight: 800; word-break: break-all; margin: 0 !important; }
+  .copy { font: inherit; font-weight: 700; font-size: .95rem; background: transparent; color: #fff; border: 2px solid #fff; padding: .35rem .8rem; cursor: pointer; }
+  .copy:hover { background: #fff; color: var(--accent); }
+  .links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-weight: 700; margin: 0 !important; }
+
+  @media (max-width: 900px) {
+    .hero, .big, .about, .ct-in { grid-template-columns: 1fr; gap: 2rem; }
+    .big.flip .shots { order: 0; }
+    .hero-mosaico { max-width: 26rem; }
+    .principios { grid-template-columns: 1fr; gap: 2rem; }
+    .about .me { max-width: 16rem; }
+  }
+  @media (max-width: 640px) {
+    .small-cards { grid-template-columns: 1fr; }
+    .card { grid-template-columns: 6.5rem minmax(0, 1fr); }
+    .timeline li { grid-template-columns: 1fr; gap: .1rem; }
+    .shots { padding: 0 1.25rem 1.75rem 0; }
+  }
+</style>

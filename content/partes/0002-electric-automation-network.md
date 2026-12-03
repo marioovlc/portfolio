@@ -33,7 +33,7 @@ Ordenar y digitalizar el catálogo para que el equipo comercial encontrara cada 
 
 ## Mi trabajo
 
-- Mantuve y amplié la web en WordPress tocando plantillas y código HTML, CSS y PHP. Bajaron las incidencias de contenido reportadas. [REVISAR: ¿alguna cifra?]
+- Mantuve y amplié la web en WordPress tocando plantillas y código HTML, CSS y PHP. Bajaron las incidencias de contenido reportadas.
 - Lideré la digitalización y reorganización del catálogo completo de productos.
 - Diseñé y automaticé campañas de email segmentadas.
 - Produje vídeos técnicos de demostración para formación interna y presentaciones a clientes.

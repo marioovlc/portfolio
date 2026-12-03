@@ -1,8 +1,6 @@
 ---
 import '../styles/global.css';
-import Mosaico from '../components/Mosaico.astro';
-import Logo from '../components/Logo.astro';
-import { t, type Lang } from '../i18n';
+import { t, colores, type Lang } from '../i18n';
 import { site, url } from '../data/site';
 
 interface Props {
@@ -11,9 +9,10 @@ interface Props {
   lang?: Lang;
   /** Ruta de esta misma página en cada idioma */
   alt?: { es: string; en: string };
+  image?: string;
 }
 
-const { lang = 'es', alt = { es: '', en: 'en/' } } = Astro.props;
+const { lang = 'es', alt = { es: '', en: 'en/' }, image = 'img/jobsgold-ofertas.jpg' } = Astro.props;
 const tr = t(lang);
 const es = lang === 'es';
 const title = Astro.props.title ?? tr('meta.title');
@@ -21,6 +20,21 @@ const description = Astro.props.description ?? tr('meta.desc');
 const home = es ? url('') : url('en/');
 const otro = es ? alt.en : alt.es;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: es ? 'Desarrollador full stack' : 'Full stack developer',
+  address: { '@type': 'PostalAddress', addressLocality: 'Torrent', addressRegion: 'Valencia', addressCountry: 'ES' },
+  url: new URL(url(''), Astro.site).href,
+  sameAs: [site.github, site.linkedin],
+};
+const nav = [
+  ['proyectos', tr('nav.proyectos')],
+  ['historia', tr('nav.historia')],
+  ['decisiones', tr('nav.decisiones')],
+  ['contacto', tr('nav.contacto')],
+];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -29,7 +43,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <meta name="theme-color" content="#16307A">
+  <meta name="theme-color" content="#111111">
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml">
   <link rel="canonical" href={canonical}>
   <link rel="alternate" hreflang="es" href={new URL(url(alt.es), Astro.site)}>
@@ -38,48 +52,180 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
   <meta property="og:url" content={canonical}>
-  <meta property="og:image" content={new URL(url('img/jobsgold-ofertas.jpg'), Astro.site)}>
+  <meta property="og:locale" content={es ? 'es_ES' : 'en_GB'}>
+  <meta property="og:image" content={new URL(url(image), Astro.site)}>
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Schibsted+Grotesk:wght@400..800&display=swap">
-  <script is:inline>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script is:inline>
+    (() => {
+      const h = document.documentElement;
+      h.classList.add('js');
+      try {
+        const c = localStorage.getItem('color');
+        if (c) h.dataset.color = c;
+        if (localStorage.getItem('still') === '1') h.classList.add('still');
+      } catch {}
+    })();
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">{tr('skip')}</a>
-  <Mosaico cols={40} class="franja" />
   <header class="site-head">
     <div class="wrap">
-      <a class="name" href={home} aria-label={site.name}><Logo marca={false} /></a>
-      <nav aria-label={es ? 'Principal' : 'Main'}>
-        <a href={`${home}#proyectos`}>{tr('nav.proyectos')}</a>
-        <a href={`${home}#experiencia`}>{tr('nav.experiencia')}</a>
-        <a href={`${home}#contacto`}>{tr('nav.contacto')}</a>
-        <a href={url(otro)} hreflang={es ? 'en' : 'es'} lang={es ? 'en' : 'es'}>{es ? 'EN' : 'ES'}</a>
-        <a class="cv" href={url(site.cv)}>CV ↓</a>
-      </nav>
+      <a class="logo" href={home} aria-label={`${site.name}, ${es ? 'inicio' : 'home'}`}>MF</a>
+      <div class="nav-wrap" id="nav">
+        <nav aria-label={tr('nav.main')}>
+          <ul class="menu">
+            {nav.map(([id, txt]) => <li><a href={`${home}#${id}`}>{txt}</a></li>)}
+            <li><a href={url(otro)} hreflang={es ? 'en' : 'es'} lang={es ? 'en' : 'es'} aria-label={tr('nav.otro.label')}>{tr('nav.otro')}</a></li>
+            <li><a class="cv" href={url(site.cv)} aria-label={tr('nav.cv.label')} download>{tr('nav.cv')} ↓</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="tools-head">
+        <button class="ibtn" type="button" data-color-next aria-label={tr('ui.color')} title={tr('ui.color')}><span class="dot"></span></button>
+        <button class="ibtn" type="button" data-still aria-pressed="false" aria-label={tr('ui.pause')} title={tr('ui.pause')} data-l-pause={tr('ui.pause')} data-l-play={tr('ui.play')}>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="i-pause"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="i-play" hidden><path d="M6 4l14 8-14 8z"/></svg>
+        </button>
+        <button class="ibtn burger" type="button" aria-expanded="false" aria-controls="nav" aria-label={tr('nav.menu')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <slot />
   </main>
 
   <footer class="site-foot">
     <div class="wrap">
-      <span>© {new Date().getFullYear()} {site.name} · {tr('foot.rev')} {site.revision}</span>
-      <span><a href={site.github} rel="me">GitHub</a> · <a href={site.linkedin} rel="me">LinkedIn</a></span>
+      <p class="fbig d" aria-hidden="true">Mario F.</p>
+      <div class="fcols">
+        <div>
+          <h2>{tr('foot.ahora')}</h2>
+          <p class="clock" data-clock>--:--</p>
+          <p data-mood data-m0={tr('mood.0')} data-m1={tr('mood.1')} data-m2={tr('mood.2')} data-m3={tr('mood.3')}>{tr('foot.zona')}</p>
+        </div>
+        <div>
+          <h2>{tr('foot.aqui')}</h2>
+          <ul>{nav.map(([id, txt]) => <li><a href={`${home}#${id}`}>{txt}</a></li>)}</ul>
+        </div>
+        <div>
+          <h2>{tr('foot.fuera')}</h2>
+          <ul>
+            <li><a href={site.github} rel="me">GitHub</a></li>
+            <li><a href={site.linkedin} rel="me">LinkedIn</a></li>
+            <li><a href={url(site.cv)} download>{tr('nav.cv.label')}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 id="color-t">{tr('foot.color')}</h2>
+          <div class="swatches" role="group" aria-labelledby="color-t">
+            {colores.map((c) => <button type="button" data-color={c.id} style={`background:${c.hex}`} aria-label={es ? c.es : c.en} aria-pressed="false"></button>)}
+          </div>
+          <button class="linkbtn" type="button" data-still-link>{tr('ui.pause')}</button>
+        </div>
+      </div>
+      <div class="fend">
+        <span>© {new Date().getFullYear()} {tr('foot.hecho')} · {tr('foot.rev')} {site.revision}</span>
+        <a href="#main">{tr('foot.arriba')}</a>
+      </div>
     </div>
   </footer>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
   <script>
+    const root = document.documentElement;
+
+    // Menú en móvil
+    const burger = document.querySelector<HTMLButtonElement>('.burger');
+    const navWrap = document.getElementById('nav');
+    const closeMenu = () => { navWrap?.classList.remove('open'); burger?.setAttribute('aria-expanded', 'false'); };
+    burger?.addEventListener('click', () => {
+      const open = !navWrap?.classList.contains('open');
+      navWrap?.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      if (open) navWrap?.querySelector('a')?.focus();
+    });
+    navWrap?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) closeMenu(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navWrap?.classList.contains('open')) { closeMenu(); burger?.focus(); } });
+
+    // Color elegido
+    const ids = ['frambuesa', 'naranja', 'azul', 'verde', 'morado'];
+    const swatches = document.querySelectorAll<HTMLButtonElement>('[data-color]');
+    const setColor = (id: string) => {
+      if (id === 'frambuesa') delete root.dataset.color; else root.dataset.color = id;
+      try { localStorage.setItem('color', id); } catch {}
+      swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === id)));
+    };
+    setColor(root.dataset.color ?? 'frambuesa');
+    swatches.forEach((b) => b.addEventListener('click', () => setColor(b.dataset.color!)));
+    document.querySelector('[data-color-next]')?.addEventListener('click', () => {
+      const cur = ids.indexOf(root.dataset.color ?? 'frambuesa');
+      setColor(ids[(cur + 1) % ids.length]);
+    });
+
+    // Pausar animaciones
+    const stillBtn = document.querySelector<HTMLButtonElement>('[data-still]');
+    const stillLink = document.querySelector<HTMLButtonElement>('[data-still-link]');
+    const setStill = (on: boolean) => {
+      root.classList.toggle('still', on);
+      try { localStorage.setItem('still', on ? '1' : '0'); } catch {}
+      if (stillBtn) {
+        const label = on ? stillBtn.dataset.lPlay! : stillBtn.dataset.lPause!;
+        stillBtn.setAttribute('aria-pressed', String(on));
+        stillBtn.setAttribute('aria-label', label);
+        stillBtn.title = label;
+        stillBtn.querySelector('.i-pause')?.toggleAttribute('hidden', on);
+        stillBtn.querySelector('.i-play')?.toggleAttribute('hidden', !on);
+        if (stillLink) stillLink.textContent = label;
+      }
+    };
+    setStill(root.classList.contains('still'));
+    stillBtn?.addEventListener('click', () => setStill(!root.classList.contains('still')));
+    stillLink?.addEventListener('click', () => setStill(!root.classList.contains('still')));
+
+    // Aparición al hacer scroll
     const els = document.querySelectorAll('[data-reveal]');
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+      const reveal = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visto'); reveal.unobserve(e.target); } });
       }, { rootMargin: '0px 0px -8% 0px' });
-      els.forEach((el) => io.observe(el));
+      els.forEach((el) => reveal.observe(el));
     } else {
       els.forEach((el) => el.classList.add('visto'));
     }
+
+    // Aviso flotante y copiar email
+    const toast = document.querySelector<HTMLElement>('[data-toast]');
+    let toastTimer = 0;
+    const say = (msg: string) => {
+      if (!toast) return;
+      toast.textContent = msg; toast.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2400);
+    };
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      const text = b.dataset.copy!;
+      try { await navigator.clipboard.writeText(text); say(b.dataset.ok ?? 'OK'); }
+      catch { say(text); }
+    }));
+
+    // Reloj (hora de Valencia)
+    const clock = document.querySelector<HTMLElement>('[data-clock]');
+    const mood = document.querySelector<HTMLElement>('[data-mood]');
+    const lang = root.lang === 'en' ? 'en-GB' : 'es-ES';
+    const tick = () => {
+      const now = new Date();
+      if (clock) clock.textContent = new Intl.DateTimeFormat(lang, { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' }).format(now);
+      const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: 'numeric', hourCycle: 'h23' }).format(now));
+      if (mood) mood.textContent = mood.dataset[`m${h < 8 ? 0 : h < 15 ? 1 : h < 21 ? 2 : 3}`] ?? '';
+    };
+    tick(); setInterval(tick, 30000);
   </script>
 </body>
 </html>

@@ -99,5 +99,5 @@ Grabación de sesiones con rrweb en nuestro servidor, solo para quien acepta las
 
 - **La CSP lleva `'unsafe-inline'`.** Next.js prepara la parte fija de cada página al compilar, y una CSP con *nonce* obligaría a generar todas las páginas en cada visita. Elegí rendimiento y lo compensé con el resto de cabeceras, pero no es la configuración ideal.
 - **Groq sigue siendo provisional.** Falta cerrar el contrato de encargado del tratamiento y valorar un proveedor con los datos en la UE. El código permite cambiarlo sin reescribir nada.
-- **Lancé antes de lo previsto.** Parte de lo planeado para antes del lanzamiento se terminó ya en producción. [REVISAR: ¿quieres contarlo así?]
+- **Lancé antes de lo previsto.** Parte de lo planeado para antes del lanzamiento se terminó ya en producción.
 

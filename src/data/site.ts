@@ -5,8 +5,8 @@ export const site = {
   linkedin: 'https://linkedin.com/in/mariofernandez-dev',
   // Pon el PDF en public/assets/ con este nombre: así no cambia la URL que ya has enviado.
   cv: 'assets/CV_Mario_Fernandez.pdf',
-  revision: '11/2026',
-  version: 'v2.0',
+  revision: '12/2026',
+  version: 'v3.0',
 };
 
 /** Une la ruta base del sitio (/portfolio) con una ruta interna. */

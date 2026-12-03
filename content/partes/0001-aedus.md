@@ -17,7 +17,7 @@ resumen:
   resultado: "Dos clientes completos con la misma funcionalidad. Repos públicos y demo web."
 apertura: 2026-01-21          # primer repo, AedusApp
 cierre: 2026-07-20            # último cambio en AedusWeb
-cliente: "Proyecto del ciclo DAM [REVISAR: ¿fue el proyecto final?]"
+cliente: "Proyecto del ciclo DAM"
 rol: "Diseño y desarrollo en solitario"
 enlaces:
   - { texto: Demo web, url: "https://aedus-web.vercel.app" }   # [REVISAR] ¿se mantiene o pasa a vídeo?
@@ -64,10 +64,10 @@ Lo correcto
 |---|---|---|
 | Lenguaje | Java 21 | Dart |
 | Interfaz | JavaFX + AtlantaFX | Flutter |
-| Estado | [REVISAR] | Provider |
+| Estado | Controladores JavaFX + vistas FXML | Provider |
 | Datos | HikariCP → PostgreSQL | paquete `postgres` → PostgreSQL |
 | Se distribuye como | JAR único (Maven Shade) | web en Vercel + binarios por plataforma |
-| IA | [REVISAR: ¿también Groq?] | Groq · LLaMA 3.3 70B |
+| IA | Groq | Groq · LLaMA 3.3 70B |
 
 <!-- Añade 2 o 3 frases: qué fue más fácil en cada stack y qué harías distinto. Es lo que más interesa a quien lee. -->
 

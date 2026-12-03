@@ -3,9 +3,19 @@ import Base from '../layouts/Base.astro';
 import { url } from '../data/site';
 ---
 <Base title="Página no encontrada · Mario Fernández" description="Esta página no existe.">
-  <section class="wrap" style="padding-block:4rem 5rem;display:flex;flex-direction:column;gap:1.25rem;align-items:flex-start">
-    <h1 class="cartel" style="font-size:clamp(4rem,12vw,9rem)">Error <span style="color:var(--accent)">404</span></h1>
-    <p style="font-size:1.25rem;max-width:40ch">Esta página no existe o ha cambiado de sitio. Todo lo importante está en la portada.</p>
-    <a class="btn main" href={url('')}>Ir a la portada</a>
+  <section class="nf stripes">
+    <div class="wrap">
+      <p class="kick">Error</p>
+      <h1 class="d hard">404</h1>
+      <p class="txt">Esta página no existe o ha cambiado de sitio. He abierto un ticket conmigo mismo. Mientras tanto, todo lo importante está en la portada.</p>
+      <p><a class="btn" href={url('')}>Ir a la portada</a></p>
+    </div>
   </section>
 </Base>
+
+<style>
+  .nf { padding-block: 4rem 5rem; min-height: 70svh; display: grid; align-items: center; }
+  .nf .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  h1 { font-size: clamp(7rem, 26vw, 18rem); line-height: .8; }
+  .txt { font-size: 1.3rem; font-weight: 600; max-width: 34ch; }
+</style>

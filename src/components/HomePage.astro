@@ -15,7 +15,6 @@ const T = es ? {
   sello: 'SIN PLANTILLAS · CÓDIGO PROPIO · ',
   estrella: ['EN', 'PRODUCCIÓN'],
   nota: 'Desde Torrent, Valencia. Si has llegado hasta aquí, ya nos conocemos un poco.',
-  baja: 'Baja',
   cinta1: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'AWS', 'Java', 'Flutter', 'IA con cabeza', 'Hecho a mano'],
   cinta2: ['Del soporte al software', 'Lo pongo en producción', 'Cada decisión por escrito', 'Contesto siempre'],
   proyectos: 'Proyectos', hecho: 'Lo que he hecho',
@@ -69,7 +68,6 @@ const T = es ? {
   sello: 'NO TEMPLATES · MY OWN CODE · ',
   estrella: ['LIVE IN', 'PRODUCTION'],
   nota: 'From Torrent, Valencia. If you made it this far, we already know each other a bit.',
-  baja: 'Scroll',
   cinta1: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'AWS', 'Java', 'Flutter', 'Sensible AI', 'Handmade'],
   cinta2: ['From IT support to software', 'I ship to production', 'Every decision in writing', 'I always reply'],
   proyectos: 'Projects', hecho: 'What I’ve built',
@@ -160,7 +158,6 @@ const estrella = (n: number, R: number, r: number, c: number) =>
       <text x="75" y="92" text-anchor="middle" class="s2" textLength="92" lengthAdjust="spacingAndGlyphs">{T.estrella[1]}</text>
     </svg>
     <p class="sticker note box">{T.nota}</p>
-    <a class="scroll" href="#proyectos"><i aria-hidden="true"></i>{T.baja}</a>
   </section>
 
   <div class="ticker" aria-hidden="true"><div>{cinta(T.cinta1).map((w) => <><span>{w}</span><span><b>✦</b></span></>)}</div></div>
@@ -306,7 +303,8 @@ const estrella = (n: number, R: number, r: number, c: number) =>
 
 <style>
   /* Cartel */
-  .poster { position: relative; min-height: min(calc(100svh - var(--head)), 860px); display: grid; align-items: center; padding: 3.5rem 0 6rem; overflow: hidden; }
+  /* El cartel y la cinta de abajo caben enteros en la primera pantalla: se resta la cabecera y la cinta (unos 58px) */
+  .poster { position: relative; min-height: clamp(540px, calc(100svh - var(--head) - 58px), 900px); display: grid; align-items: center; padding: 2.25rem 0 4.5rem; overflow: hidden; }
   .poster::before, .poster::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(#0003 1.6px, transparent 1.8px) 0 0 / 12px 12px; }
   .poster::before { -webkit-mask: linear-gradient(200deg, #000 0, transparent 45%); mask: linear-gradient(200deg, #000 0, transparent 45%); }
   .poster::after { -webkit-mask: linear-gradient(20deg, #000 0, transparent 40%); mask: linear-gradient(20deg, #000 0, transparent 40%); }
@@ -314,18 +312,19 @@ const estrella = (n: number, R: number, r: number, c: number) =>
   .hello { display: table; margin: 0 auto 1.1rem; background: #fff; color: var(--ink); font: italic 800 1.4rem var(--display); text-transform: uppercase; padding: .2rem .9rem; border-radius: 8px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transform: rotate(-3deg); }
   .wave { display: inline-block; animation: wave 2.4s ease-in-out infinite; transform-origin: 70% 70%; }
   @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } }
-  h1 { font-size: clamp(4.5rem, 15.5vw, 13rem); line-height: .86; text-align: center; }
+  /* Escala con el ancho y también con el alto, para que en pantallas bajas no empuje nada fuera */
+  h1 { font-size: clamp(4.5rem, min(15.5vw, 18svh), 13rem); line-height: .86; text-align: center; }
   h1 span { display: block; font-size: .62em; }
   .tags { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; margin: clamp(1.6rem, 4vw, 2.75rem) 0 0; padding: 0; list-style: none; }
   .tags .pill { transition: transform .15s; }
   .tags .pill:hover { transform: translateY(-3px) rotate(-2deg); }
   .hi { text-align: center; font-size: clamp(1.1rem, 1.8vw, 1.35rem); font-weight: 600; max-width: 34em; margin: 1.75rem auto 0; text-shadow: 0 1px 0 #0004; }
   .sticker { position: absolute; z-index: 2; }
-  .note { right: var(--gr); bottom: 3.6rem; transform: rotate(-5deg); background: var(--y); color: var(--ink); padding: 1.25rem 1.2rem 1.1rem; font-weight: 700; font-size: 1rem; max-width: 16em; line-height: 1.35; }
+  .note { right: var(--gr); bottom: 3.75rem; transform: rotate(-5deg); background: var(--y); color: var(--ink); padding: 1.25rem 1.2rem 1.1rem; font-weight: 700; font-size: 1rem; max-width: 16em; line-height: 1.35; }
   /* Cinta adhesiva: opaca, con los extremos rasgados */
   .note::before, .polaroid::before { content: ""; position: absolute; top: -15px; left: 50%; width: 92px; height: 28px; translate: -50% 0; transform: rotate(4deg); background: #f3efe2; box-shadow: 0 2px 0 #0002;
     clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%); }
-  .seal { left: var(--gl); bottom: 1.9rem; width: 132px; height: 132px; }
+  .seal { left: var(--gl); bottom: 3.25rem; width: 124px; height: 124px; }
   .seal .spin { transform-origin: 66px 66px; animation: spin 16s linear infinite; }
   .seal text { font: italic 800 13.5px var(--display); letter-spacing: .14em; fill: var(--ink); }
   .seal .mf { font-size: 24px; letter-spacing: 0; }
@@ -335,10 +334,6 @@ const estrella = (n: number, R: number, r: number, c: number) =>
   .star .s1 { font-size: 21px; }
   .star .s2 { font-size: 19px; }
   @keyframes bob { 50% { transform: rotate(-5deg) translateY(-6px); } }
-  .scroll { position: absolute; left: 50%; bottom: 1.4rem; translate: -50% 0; z-index: 2; color: #fff; font: italic 800 1rem var(--display); text-transform: uppercase; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .scroll i { width: 22px; height: 34px; border: 3px solid #fff; border-radius: 12px; position: relative; }
-  .scroll i::after { content: ""; position: absolute; left: 50%; top: 6px; width: 4px; height: 8px; border-radius: 2px; background: #fff; translate: -50% 0; animation: drop 1.6s infinite; }
-  @keyframes drop { to { transform: translateY(10px); opacity: 0; } }
 
   /* Proyectos */
   .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.75rem; }
@@ -432,6 +427,11 @@ const estrella = (n: number, R: number, r: number, c: number) =>
   .talk p { font-size: 1.25rem; font-weight: 600; max-width: 30em; margin: 0 auto; }
   .btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.9rem; }
 
+  /* Cada pegatina se esconde en los anchos o altos donde chocaría con el nombre o el texto */
+  @media (max-width: 1400px) { .note { display: none; } }
+  @media (max-width: 1350px) { .star { display: none; } }
+  @media (min-width: 601px) and (max-width: 1100px) { .seal { display: none; } }
+  @media (max-height: 720px) { .note, .star { display: none; } }
   @media (max-width: 960px) {
     .big, .half, .third { grid-column: span 6; }
     .split { grid-template-columns: 1fr; }

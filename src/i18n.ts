@@ -15,7 +15,6 @@ export const ui = {
     'nav.otro': 'EN',
     'nav.otro.label': 'Read in English',
     'nav.menu': 'Menú',
-    'ui.color': 'Cambiar el color de la web',
     'ui.pause': 'Pausar animaciones',
     'ui.play': 'Reanudar animaciones',
     'ui.copied': '¡Copiado!',
@@ -23,7 +22,8 @@ export const ui = {
     'foot.zona': 'Hora de Valencia',
     'foot.aqui': 'Por aquí',
     'foot.fuera': 'En otros sitios',
-    'foot.color': 'Tu color',
+    'foot.etiqueta': 'Etiqueta',
+    'foot.mano': 'Hecho a mano',
     'foot.hecho': 'Hecho a mano por Mario Fernández',
     'foot.rev': 'Revisado',
     'foot.arriba': 'Volver arriba ↑',
@@ -55,7 +55,6 @@ export const ui = {
     'nav.otro': 'ES',
     'nav.otro.label': 'Leer en español',
     'nav.menu': 'Menu',
-    'ui.color': 'Change the site colour',
     'ui.pause': 'Pause animations',
     'ui.play': 'Resume animations',
     'ui.copied': 'Copied!',
@@ -63,7 +62,8 @@ export const ui = {
     'foot.zona': 'Valencia time',
     'foot.aqui': 'On this site',
     'foot.fuera': 'Elsewhere',
-    'foot.color': 'Your colour',
+    'foot.etiqueta': 'Label',
+    'foot.mano': 'Handmade',
     'foot.hecho': 'Handmade by Mario Fernández',
     'foot.rev': 'Revised',
     'foot.arriba': 'Back to top ↑',
@@ -88,12 +88,3 @@ export type Key = keyof (typeof ui)['es'];
 export function t(lang: Lang) {
   return (key: Key) => ui[lang][key] ?? ui.es[key];
 }
-
-/** Colores que puede elegir quien visita. Todos con contraste AA con texto blanco. */
-export const colores = [
-  { id: 'frambuesa', es: 'Frambuesa', en: 'Raspberry', hex: '#d1174f' },
-  { id: 'naranja', es: 'Naranja', en: 'Orange', hex: '#c2410c' },
-  { id: 'azul', es: 'Azul', en: 'Blue', hex: '#1f4fd8' },
-  { id: 'verde', es: 'Verde', en: 'Green', hex: '#0a7d4c' },
-  { id: 'morado', es: 'Morado', en: 'Purple', hex: '#6d2ee0' },
-] as const;

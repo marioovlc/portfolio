@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { t, colores, type Lang } from '../i18n';
+import { t, type Lang } from '../i18n';
 import { site, url } from '../data/site';
 
 interface Props {
@@ -43,7 +43,7 @@ const nav = [
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <meta name="theme-color" content="#111111">
+  <meta name="theme-color" content="#2440e6">
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml">
   <link rel="canonical" href={canonical}>
   <link rel="alternate" hreflang="es" href={new URL(url(alt.es), Astro.site)}>
@@ -57,15 +57,13 @@ const nav = [
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Permanent+Marker&display=swap">
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <script is:inline>
     (() => {
       const h = document.documentElement;
       h.classList.add('js');
       try {
-        const c = localStorage.getItem('color');
-        if (c) h.dataset.color = c;
         if (localStorage.getItem('still') === '1') h.classList.add('still');
       } catch {}
     })();
@@ -75,7 +73,10 @@ const nav = [
   <a class="skip" href="#main">{tr('skip')}</a>
   <header class="site-head">
     <div class="wrap">
-      <a class="logo" href={home} aria-label={`${site.name}, ${es ? 'inicio' : 'home'}`}>MF</a>
+      <a class="mark" href={home} aria-label={`${site.name}, ${es ? 'inicio' : 'home'}`}>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2440e6"/><path d="M14.03 48V16H23.77L26.46 35.51L29.14 16H38.97V48H33.12V24.95L29.45 48H23.7L19.81 24.95V48Z" fill="#fff"/><rect x="41.97" y="40.00" width="8" height="8" fill="#ffd43b"/></svg>
+        <span class="who">{site.name}</span>
+      </a>
       <div class="nav-wrap" id="nav">
         <nav aria-label={tr('nav.main')}>
           <ul class="menu">
@@ -86,7 +87,6 @@ const nav = [
         </nav>
       </div>
       <div class="tools-head">
-        <button class="ibtn" type="button" data-color-next aria-label={tr('ui.color')} title={tr('ui.color')}><span class="dot"></span></button>
         <button class="ibtn" type="button" data-still aria-pressed="false" aria-label={tr('ui.pause')} title={tr('ui.pause')} data-l-pause={tr('ui.pause')} data-l-play={tr('ui.play')}>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="i-pause"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="i-play" hidden><path d="M6 4l14 8-14 8z"/></svg>
@@ -104,7 +104,6 @@ const nav = [
 
   <footer class="site-foot">
     <div class="wrap">
-      <p class="fbig d" aria-hidden="true">Mario F.</p>
       <div class="fcols">
         <div>
           <h2>{tr('foot.ahora')}</h2>
@@ -124,10 +123,8 @@ const nav = [
           </ul>
         </div>
         <div>
-          <h2 id="color-t">{tr('foot.color')}</h2>
-          <div class="swatches" role="group" aria-labelledby="color-t">
-            {colores.map((c) => <button type="button" data-color={c.id} style={`background:${c.hex}`} aria-label={es ? c.es : c.en} aria-pressed="false"></button>)}
-          </div>
+          <h2>{tr('foot.etiqueta')}</h2>
+          <span class="dymo sun tilt-r">{tr('foot.mano')}</span>
           <button class="linkbtn" type="button" data-still-link>{tr('ui.pause')}</button>
         </div>
       </div>
@@ -137,7 +134,7 @@ const nav = [
       </div>
     </div>
   </footer>
-  <div class="toast" role="status" aria-live="polite" data-toast></div>
+  <div class="toast" role="status" aria-live="polite"><span class="dymo sun" data-toast></span></div>
 
   <script>
     const root = document.documentElement;
@@ -154,21 +151,6 @@ const nav = [
     });
     navWrap?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) closeMenu(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navWrap?.classList.contains('open')) { closeMenu(); burger?.focus(); } });
-
-    // Color elegido
-    const ids = ['frambuesa', 'naranja', 'azul', 'verde', 'morado'];
-    const swatches = document.querySelectorAll<HTMLButtonElement>('[data-color]');
-    const setColor = (id: string) => {
-      if (id === 'frambuesa') delete root.dataset.color; else root.dataset.color = id;
-      try { localStorage.setItem('color', id); } catch {}
-      swatches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.color === id)));
-    };
-    setColor(root.dataset.color ?? 'frambuesa');
-    swatches.forEach((b) => b.addEventListener('click', () => setColor(b.dataset.color!)));
-    document.querySelector('[data-color-next]')?.addEventListener('click', () => {
-      const cur = ids.indexOf(root.dataset.color ?? 'frambuesa');
-      setColor(ids[(cur + 1) % ids.length]);
-    });
 
     // Pausar animaciones
     const stillBtn = document.querySelector<HTMLButtonElement>('[data-still]');
@@ -206,8 +188,8 @@ const nav = [
     let toastTimer = 0;
     const say = (msg: string) => {
       if (!toast) return;
-      toast.textContent = msg; toast.classList.add('show');
-      clearTimeout(toastTimer); toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2400);
+      toast.textContent = msg; toast.parentElement?.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = window.setTimeout(() => toast.parentElement?.classList.remove('show'), 2400);
     };
     document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
       const text = b.dataset.copy!;

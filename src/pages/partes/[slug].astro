@@ -32,38 +32,38 @@ const dominio = (u: string) => { try { return new URL(u).host; } catch { return 
 ---
 <Base title={`${d.titulo} · ${site.name}`} description={d.resumen.que_es} alt={{ es: `partes/${parte.id}/`, en: 'en/' }} image={primera?.src}>
   <article>
-    <header class="top stripes">
+    <header class="top dots">
       <div class="wrap">
         <a class="back" href={url('#proyectos')}>{tr('caso.volver')}</a>
-        <p class="meta"><span class="pill">{d.tipo}</span><span class:list={['status', { live: vivo }]}>{estado}</span></p>
-        <h1 class="d hard">{d.titulo}</h1>
+        <p class="meta"><span class="dymo sun tilt-l">{d.tipo}</span><span class:list={['state', { live: vivo }]}>{estado}</span></p>
+        <h1>{d.titulo}</h1>
         <p class="lead">{d.resumen.que_es}</p>
       </div>
     </header>
 
     <div class="wrap">
       <dl class="facts">
-        <div class="box"><dt>{tr('caso.papel')}</dt><dd>{d.resumen.mi_papel}</dd></div>
-        <div class="box"><dt>{tr('caso.resultado')}</dt><dd>{d.resumen.resultado}</dd></div>
-        <div class="box"><dt>{tr('caso.stack')}</dt><dd>{d.resumen.stack}</dd></div>
-        <div class="box"><dt>{tr('caso.fechas')}</dt><dd>{fechas}</dd></div>
+        <div><dt>{tr('caso.papel')}</dt><dd>{d.resumen.mi_papel}</dd></div>
+        <div><dt>{tr('caso.resultado')}</dt><dd>{d.resumen.resultado}</dd></div>
+        <div><dt>{tr('caso.stack')}</dt><dd>{d.resumen.stack}</dd></div>
+        <div><dt>{tr('caso.fechas')}</dt><dd>{fechas}</dd></div>
       </dl>
       {d.enlaces.length > 0 && (
         <p class="links" aria-label={tr('caso.enlaces')}>
-          {d.enlaces.map((e, i) => <a class:list={['btn', { c: i === 0, k: i > 0 }]} href={e.url} rel="noopener">{e.texto} ↗</a>)}
+          {d.enlaces.map((e, i) => <a class:list={['btn', 'sm', { ink: i === 0 }]} href={e.url} rel="noopener">{e.texto} ↗</a>)}
         </p>
       )}
 
       {d.cifras.length > 0 && (
         <dl class="cifras">
-          {d.cifras.map((c) => <div><dt>{c.es}</dt><dd class="d">{c.valor}</dd></div>)}
+          {d.cifras.map((c) => <div><dt>{c.es}</dt><dd>{c.valor}</dd></div>)}
         </dl>
       )}
 
       {primera && (
         <figure class="hero-shot">
-          <div class="shot box-shot">
-            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span>{dominio(d.enlaces[0]?.url ?? '') || d.titulo}</span></div>
+          <div class="frame">
+            <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>{dominio(d.enlaces[0]?.url ?? '') || d.titulo}</span></div>
             <img src={url(primera.src)} alt={primera.alt} width="1552" height="777" loading="eager" />
           </div>
           {primera.pie && <figcaption>{primera.pie}</figcaption>}
@@ -77,7 +77,7 @@ const dominio = (u: string) => { try { return new URL(u).host; } catch { return 
           <div class="gallery">
             {demas.map((c) => (
               <figure>
-                <div class="shot"><img src={url(c.src)} alt={c.alt} width="1552" height="777" loading="lazy" decoding="async" /></div>
+                <div class="frame"><img src={url(c.src)} alt={c.alt} width="1552" height="777" loading="lazy" decoding="async" /></div>
                 {c.pie && <figcaption>{c.pie}</figcaption>}
               </figure>
             ))}
@@ -87,71 +87,73 @@ const dominio = (u: string) => { try { return new URL(u).host; } catch { return 
         {d.material.length > 0 && (
           <>
             <h2>{tr('caso.tec')}</h2>
-            <ul class="tec">{d.material.map((m) => <li><b>{m.pieza}</b><span>{m.para}</span></li>)}</ul>
+            <ul class="tec">{d.material.map((m, i) => <li><span class:list={['dymo', ['', 'blue', 'red'][i % 3]]}>{m.pieza}</span><span>{m.para}</span></li>)}</ul>
           </>
         )}
       </div>
     </div>
 
-    <a class="next stripes" href={url(`partes/${siguiente.id}/`)}>
+    <a class="next" href={url(`partes/${siguiente.id}/`)}>
       <span class="wrap">
-        <span class="kick">{tr('caso.siguiente')}</span>
-        <b class="d hard">{siguiente.data.titulo} →</b>
+        <span class="dymo sun tilt-l">{tr('caso.siguiente')}</span>
+        <b>{siguiente.data.titulo} →</b>
       </span>
     </a>
   </article>
 </Base>
 
 <style>
-  .top { padding: 2.25rem 0 3.25rem; position: relative; overflow: hidden; }
-  .top .wrap { display: flex; flex-direction: column; gap: .9rem; position: relative; }
-  .back { align-self: flex-start; color: #fff; font: italic 800 1.2rem var(--display); text-transform: uppercase; text-decoration: none; background: var(--ink); padding: .15rem .7rem; border-radius: 6px; }
+  .top { background: var(--blue); color: #fff; padding: 2.25rem 0 4rem; overflow: hidden; }
+  .top .wrap { display: flex; flex-direction: column; gap: 1rem; position: relative; }
+  .back { align-self: flex-start; color: #fff; font: 700 .95rem var(--font); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; border: 2px solid #fff; padding: .35rem .9rem; border-radius: 999px; }
   .back:hover { background: #fff; color: var(--ink); }
-  .meta { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-  .meta .pill { font-size: 1.05rem; }
-  h1 { font-size: clamp(3.75rem, 11vw, 9rem); line-height: .88; }
-  .lead { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 600; max-width: 40ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+  .state { display: inline-flex; align-items: center; gap: .5rem; font: 800 .85rem var(--font); letter-spacing: .1em; text-transform: uppercase; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 999px; padding: .2rem .75rem; }
+  .state.live::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; border: 2px solid var(--ink); animation: ping 1.8s infinite; }
+  h1 { font: 400 clamp(3.75rem, 11vw, 9rem)/.88 var(--display); text-transform: uppercase; text-shadow: 7px 7px 0 var(--ink); }
+  .lead { font-size: clamp(1.15rem, 1.8vw, 1.4rem); font-weight: 500; max-width: 40ch; }
 
-  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: -1.6rem; position: relative; }
-  .facts div { background: #fff; padding: 1rem 1.1rem; }
-  .facts dt { font: italic 900 1.2rem var(--display); text-transform: uppercase; color: var(--c); margin-bottom: .2rem; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: -2rem; position: relative; }
+  .facts div { background: #fff; border: 3px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--ink); padding: 1rem 1.1rem; }
+  .facts dt { font: 800 .78rem var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin-bottom: .3rem; }
   .facts dd { margin: 0; font-size: .975rem; }
-  .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.75rem; }
-  .links .btn { font-size: 1.2rem; padding: .45rem 1rem; box-shadow: 4px 4px 0 var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.9rem; }
 
   .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 2.25rem; }
-  .cifras div { background: var(--y); border: 3px solid var(--ink); border-radius: 10px; padding: .8rem 1rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
-  .cifras dd { margin: 0; font-size: 3.25rem; line-height: 1; }
-  .cifras dt { font-weight: 600; }
+  .cifras div { background: var(--sun); border: 3px solid var(--ink); border-radius: 12px; padding: .8rem 1rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .cifras dd { margin: 0; font: 400 3.25rem/1 var(--display); }
+  .cifras dt { font-weight: 700; line-height: 1.3; }
 
   .hero-shot { margin-block: 2.75rem 1rem; }
-  .box-shot { box-shadow: 7px 7px 0 var(--ink); }
+  .hero-shot .frame { box-shadow: 10px 10px 0 var(--blue); border-width: 4px; }
 
-  .prose { display: flex; flex-direction: column; gap: 1.1rem; padding-bottom: 4rem; }
+  .prose { display: flex; flex-direction: column; gap: 1.1rem; padding-bottom: 4.5rem; }
   .prose > :global(*) { max-width: 44rem; }
-  .prose :global(h2) { font: italic 900 clamp(2.25rem, 4vw, 3.25rem)/.92 var(--display); text-transform: uppercase; color: var(--c); text-shadow: 3px 3px 0 var(--ink); margin-top: 2.4rem; max-width: none; }
+  .prose :global(h2) { font: 400 clamp(2.25rem, 4vw, 3.25rem)/.95 var(--display); text-transform: uppercase; margin-top: 2.4rem; max-width: none; }
+  .prose :global(h2)::after { content: ""; display: block; width: 72px; height: 8px; background: var(--sun); border: 3px solid var(--ink); border-radius: 8px; margin-top: .55rem; }
+  .prose :global(h3) { font: 800 1.3rem/1.25 var(--font); margin-top: 1rem; }
   .prose :global(p), .prose :global(li) { font-size: 1.0625rem; }
-  .prose :global(ul) { padding-left: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
-  .prose :global(li::marker) { color: var(--c); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+  .prose :global(li::marker) { color: var(--blue); font-weight: 800; }
   .prose :global(strong) { font-weight: 700; }
   .prose :global(em) { color: var(--muted); }
-  .prose :global(a) { color: var(--c); font-weight: 600; }
+  .prose :global(a) { color: var(--blue); font-weight: 600; }
   .prose :global(code) { font-size: .9em; background: var(--soft); padding: .1em .35em; border-radius: 4px; }
-  .prose :global(pre) { background: var(--ink); color: #fff; border-radius: 10px; padding: 1rem 1.25rem; overflow-x: auto; font-size: .9rem; line-height: 1.5; box-shadow: 6px 6px 0 var(--c); }
+  .prose :global(pre) { background: var(--ink); color: #fff; border-radius: 12px; padding: 1rem 1.25rem; overflow-x: auto; font-size: .9rem; line-height: 1.5; box-shadow: 6px 6px 0 var(--sun); }
   .prose :global(pre code) { background: none; padding: 0; color: inherit; }
-  .prose :global(table) { border-collapse: collapse; font-size: 1rem; display: block; overflow-x: auto; border: 3px solid var(--ink); border-radius: 10px; }
-  .prose :global(th) { text-align: left; font: italic 900 1.15rem var(--display); text-transform: uppercase; padding: .5rem .9rem; background: var(--ink); color: #fff; }
+  .prose :global(blockquote) { border-left: 6px solid var(--sun); background: var(--soft); padding: .8rem 1.1rem; border-radius: 0 12px 12px 0; }
+  .prose :global(table) { border-collapse: collapse; font-size: 1rem; display: block; overflow-x: auto; border: 3px solid var(--ink); border-radius: 12px; }
+  .prose :global(th) { text-align: left; font: 800 .8rem var(--font); letter-spacing: .1em; text-transform: uppercase; padding: .6rem .9rem; background: var(--ink); color: #fff; }
   .prose :global(td) { padding: .5rem .9rem; border-top: 2px solid var(--soft); vertical-align: top; }
   .prose > :global(.sch-wrap), .prose > :global(table), .gallery { max-width: none; }
   .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block: 1.5rem; }
-  .tec { list-style: none; padding: 0 !important; display: grid !important; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .9rem !important; max-width: none !important; }
-  .tec li { border: 3px solid var(--ink); border-radius: 10px; padding: .7rem .9rem; box-shadow: 4px 4px 0 var(--ink); display: flex; flex-direction: column; }
-  .tec b { font: italic 900 1.35rem/1.05 var(--display); text-transform: uppercase; }
-  .tec span { font-size: .95rem; color: #333; }
+  .tec { list-style: none; padding: 0 !important; display: grid !important; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.2rem !important; max-width: none !important; }
+  .tec li { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
+  .tec li > span:last-child { font-size: .95rem; color: #333; padding-left: .3rem; }
 
-  .next { display: block; text-decoration: none; }
-  .next .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; padding-block: 2.5rem 3rem; }
-  .next b { font-size: clamp(2.75rem, 7vw, 5.5rem); line-height: .9; transition: translate .2s; }
+  .next { display: block; text-decoration: none; background: var(--sun); color: var(--ink); border-top: 4px solid var(--ink); }
+  .next .wrap { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; padding-block: 2.5rem 3rem; }
+  .next b { font: 400 clamp(2.75rem, 7vw, 5.5rem)/.9 var(--display); text-transform: uppercase; transition: translate .2s; }
   .next:hover b { translate: 8px 0; }
 
   @media (max-width: 960px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

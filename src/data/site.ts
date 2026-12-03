@@ -6,7 +6,7 @@ export const site = {
   // Pon el PDF en public/assets/ con este nombre: así no cambia la URL que ya has enviado.
   cv: 'assets/CV_Mario_Fernandez.pdf',
   revision: '12/2026',
-  version: 'v3.0',
+  version: 'v4.0',
 };
 
 /** Une la ruta base del sitio (/portfolio) con una ruta interna. */

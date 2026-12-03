@@ -12,7 +12,7 @@ const T = es ? {
   hola: 'Hola, soy', encantado: '¡encantado!',
   tags: ['Webs', 'APIs', 'Despliegue', 'IA con cabeza'],
   ver: 'Ver lo que construyo', escribeme: 'Escríbeme',
-  sello: ['EN PRODUCCIÓN ★ JOBSGOLD ★ EN MARCHA ★', 'DESDE EL'],
+  sello: ['ACEPTANDO PROYECTOS ★ IDEAS ★ RETOS ★', 'AHORA MISMO', 'ABIERTO'],
   intro: 'Hago productos de principio a fin y los pongo a funcionar. Empecé arreglando ordenadores en un instituto y aquí sigo, solo que ahora el código lo escribo yo.',
   cinta1: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'AWS', 'Java', 'Flutter', 'IA con cabeza', 'Hecho a mano'],
   cinta2: ['Del soporte al software', 'Lo pongo en producción', 'Cada decisión por escrito', 'Contesto siempre'],
@@ -65,7 +65,7 @@ const T = es ? {
   hola: 'Hi, I’m', encantado: 'nice to meet you!',
   tags: ['Web', 'APIs', 'Deployment', 'Sensible AI'],
   ver: 'See what I build', escribeme: 'Get in touch',
-  sello: ['LIVE IN PRODUCTION ★ JOBSGOLD ★ RUNNING ★', 'SINCE'],
+  sello: ['TAKING ON PROJECTS ★ IDEAS ★ CHALLENGES ★', 'RIGHT NOW', 'OPEN'],
   intro: 'I build products end to end and get them running. I started out fixing computers at a school and I’m still at it, except now I write the code.',
   cinta1: ['Next.js', 'NestJS', 'PostgreSQL', 'Docker', 'AWS', 'Java', 'Flutter', 'Sensible AI', 'Handmade'],
   cinta2: ['From IT support to software', 'I ship to production', 'Every decision in writing', 'I always reply'],
@@ -152,8 +152,8 @@ const chispa = 'M15 0c1.5 9 6 13.5 15 15-9 1.5-13.5 6-15 15C13.5 21 9 16.5 0 15 
           <circle cx="69" cy="69" r="37" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/>
           <defs><path id="c1" d="M69 69m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
           <g class="spin"><text><textPath href="#c1" textLength="312" lengthAdjust="spacing">{T.sello[0]}</textPath></text></g>
-          <text x="69" y="57" text-anchor="middle" class="sm">{T.sello[1]}</text>
-          <text x="69" y="91" text-anchor="middle" class="big">23·10</text>
+          <text x="69" y="60" text-anchor="middle" class="sm">{T.sello[1]}</text>
+          <text x="69" y="89" text-anchor="middle" class="big">{T.sello[2]}</text>
         </svg>
         <figcaption class="note-hand"><svg viewBox="0 0 64 60" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M58 54C40 54 22 44 12 14"/><path d="M4 22l8-10 10 8"/></svg>{T.fotoPie}</figcaption>
       </figure>
@@ -320,8 +320,8 @@ const chispa = 'M15 0c1.5 9 6 13.5 15 15-9 1.5-13.5 6-15 15C13.5 21 9 16.5 0 15 
   .t2 { right: -30px; bottom: 10px; transform: rotate(-38deg); }
   .badge { position: absolute; right: 0; top: 0; width: 28.5%; transform: rotate(10deg); filter: drop-shadow(5px 5px 0 var(--ink)); }
   .badge text { font: 800 11.5px var(--font); fill: #fff; }
-  .badge .big { font: 400 27px var(--display); }
-  .badge .sm { font: 800 9px var(--font); letter-spacing: .18em; }
+  .badge .big { font: 400 20px var(--display); letter-spacing: .02em; }
+  .badge .sm { font: 800 8px var(--font); letter-spacing: .14em; }
   .badge .spin { transform-origin: 69px 69px; animation: spin 18s linear infinite; }
   .note-hand { position: absolute; right: -6%; bottom: -3%; margin: 0; font: 1.35rem/1.1 var(--hand); color: #fff; transform: rotate(-5deg); max-width: 9.5em; text-align: right; text-shadow: 2px 2px 0 var(--ink); }
   .note-hand svg { position: absolute; left: -58px; top: -46px; width: 64px; height: 60px; }
